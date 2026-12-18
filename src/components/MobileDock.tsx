@@ -41,11 +41,11 @@ export const MobileDock: React.FC<MobileDockProps> = ({ activeSection }) => {
                 <motion.span
                   layoutId="mobileDockPill"
                   transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                  className="absolute inset-0 -z-10 rounded-xl border border-[#d6bfa6] bg-[#efe4d6] dark:border-emerald-500/25 dark:bg-emerald-500/12"
+                  className="absolute inset-0 z-0 rounded-xl border border-[#d6bfa6] bg-[#efe4d6] dark:border-emerald-500/25 dark:bg-emerald-500/12"
                 />
               )}
-              <Icon className="h-4 w-4" />
-              <span>{item.label}</span>
+              <Icon className="relative z-10 h-4 w-4" />
+              <span className="relative z-10">{item.label}</span>
             </a>
           );
         })}

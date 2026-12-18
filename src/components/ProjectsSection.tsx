@@ -84,12 +84,12 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ onSelectProjec
                   <motion.span
                     layoutId="projectFilterTab"
                     transition={{ type: 'spring', stiffness: 400, damping: 32 }}
-                    className="absolute inset-0 -z-10 rounded-[11px] bg-[#7c4a2d] shadow-sm dark:bg-emerald-600"
+                    className="absolute inset-0 z-0 rounded-[11px] bg-[#7c4a2d] shadow-sm dark:bg-emerald-600"
                   />
                 )}
-                <span>{cat}</span>
+                <span className="relative z-10">{cat}</span>
                 <span
-                  className={`rounded-md px-1.5 py-0.5 font-mono text-[10px] ${
+                  className={`relative z-10 rounded-md px-1.5 py-0.5 font-mono text-[10px] ${
                     active
                       ? 'bg-white/20 text-white'
                       : 'bg-[#f3ece2] text-[#7c4a2d] dark:bg-slate-800 dark:text-slate-400'

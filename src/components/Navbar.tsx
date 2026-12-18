@@ -67,10 +67,10 @@ export const Navbar: React.FC<NavbarProps> = ({ darkMode, activeSection, onToggl
                   <motion.span
                     layoutId="navActivePill"
                     transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                    className="absolute inset-0 -z-10 rounded-xl border border-[#d6bfa6] bg-[#efe4d6] dark:border-emerald-500/25 dark:bg-emerald-500/10"
+                    className="absolute inset-0 z-0 rounded-xl border border-[#d6bfa6] bg-[#efe4d6] dark:border-emerald-500/25 dark:bg-emerald-500/10"
                   />
                 )}
-                {link.label}
+                <span className="relative z-10">{link.label}</span>
               </a>
             );
           })}
