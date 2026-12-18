@@ -4,7 +4,7 @@ Personal engineering portfolio showcasing verified projects, live Vercel deploym
 
 ## Highlights
 
-- **9 Curated Projects & Security Labs** with live deployment links, GitHub repositories, category filtering, keyword search, and architecture inspection modals.
+- **12 Curated Projects & Security Labs** with verified live Vercel links, GitHub repositories, category filtering, keyword search, and architecture inspection modals.
 - **Academic & Career Roadmap** detailing Diploma CSE completion (Shri Vaishnav Polytechnic College, Indore) and Lateral Entry B.Tech CSE (Cyber Security) at AITR, Indore.
 - **Verified Credentials** including Cisco Ethical Hacker, Cisco Python Essentials 1, Hack-A-Sprint 2026, cybercrime forensics research, and LeetCode / CodeChef / HackerRank profiles.
 - **Dual Theme Support** with persistent Dark & Light modes and mobile-responsive engineering UI.

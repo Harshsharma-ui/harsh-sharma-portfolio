@@ -78,7 +78,7 @@ export const PROFILE = {
   tagline:
     'Building security-conscious web platforms, AI-assisted clinical and financial tools, and hands-on cryptographic labs.',
   bio:
-    'Diploma graduate in Computer Science & Engineering now pursuing a Lateral Entry B.Tech in CSE (Cyber Security) at Acropolis Institute of Technology & Research, Indore. Across academic capstones, 24-hour hackathons, and independent builds, I ship end-to-end TypeScript, React, Next.js, and Python/Flask applications backed by practical security engineering.',
+    'Diploma graduate in Computer Science & Engineering now pursuing a Lateral Entry B.Tech in CSE (Cyber Security) at Acropolis Institute of Technology & Research, Indore. Across academic capstones, 24-hour hackathons, and independent builds, I ship end-to-end TypeScript, React, Next.js, Python/Flask, and C++/IoT applications backed by practical security engineering.',
   location: 'Indore, Madhya Pradesh, India',
   email: 'harshsharma81857@gmail.com',
   githubUrl: 'https://github.com/Harshsharma-ui',
@@ -91,8 +91,8 @@ export const PROFILE = {
     'Data Structures & Competitive Algorithms in C++',
   ],
   heroStats: [
-    { label: 'Live Vercel Apps', value: '6+' },
-    { label: 'GitHub Repos', value: '13' },
+    { label: 'Apps & Labs Built', value: '12' },
+    { label: 'GitHub Repos', value: '14' },
     { label: 'DSA Problems', value: '41' },
     { label: 'Cisco NetAcad Certs', value: '2' },
   ],
@@ -130,31 +130,58 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: 'budget-advisor-suite',
     title: 'Monthly Budget & Savings Advisor',
-    subtitle: 'Personal Finance Platform + Interconnected Admin Backend',
+    subtitle: 'Personal Finance & AI Spending Coach',
     category: 'AI & Full-Stack',
     secondaryCategory: 'Cyber Security & Crypto',
     timeframe: 'Dec 2026',
     role: 'Full-Stack Architecture, Auth Security & UI Lead (Group 3)',
     featured: true,
     liveUrl: 'https://library-management-system-python-taupe.vercel.app/',
+    alternateLiveUrl: 'https://library-management-system-python-fc.vercel.app/',
     repoUrl: 'https://github.com/Harshsharma-ui/library-management-system-python',
     summary:
-      'Zero-bank-credential personal finance advisor and AI spending coach written in Python/Flask, interconnected with a separate private multi-admin analytics microservice via HMAC-signed telemetry.',
+      'Zero-bank-credential personal finance tracker and AI spending advisor written in Python/Flask with salted PBKDF2-SHA256 authentication, custom DataFrame analytics, and encrypted serverless sync.',
     problem:
-      'Users need practical expense coaching and budget alerts without handing over sensitive banking credentials, while maintainers need secure cross-deployment telemetry on serverless hosting.',
+      'Everyday users need practical expense coaching and budget alerts without handing over sensitive banking credentials or facing serverless state loss.',
     architecture:
-      'Engineered a pure-Python FinanceDataFrame engine and encrypted Vercel Blob + HMAC-signed HTTP-only cookie state sync, communicating with an isolated companion admin service over signed REST ingestion.',
+      'Engineered a pure-Python FinanceDataFrame engine paired with encrypted Vercel Blob + HMAC-signed HTTP-only cookie persistence and signed telemetry push.',
     highlights: [
-      'Hardened user authentication using salted PBKDF2-SHA256 (600,000 iterations), 5-attempt brute-force lockout, CSRF protection, and XSS sanitization.',
-      'Custom FinanceDataFrame supporting .filter(), .where(), .groupby_sum(), and sanitized CSV exports alongside a 50/30/20 AI Spending Advisor.',
-      'Interconnected private companion admin service (monthly-advisor-admin) enforcing strict main-admin vs co-admin RBAC (403 checks) and HMAC telemetry verification.',
+      'Hardened authentication using salted PBKDF2-SHA256 (600,000 iterations), 5-attempt brute-force lockout, CSRF protection, XSS sanitization, and Stay-Logged-In sessions.',
+      'Custom pure-Python FinanceDataFrame supporting .filter(), .where(), .groupby_sum(), 50/30/20 AI spending recommendations, and sanitized CSV exports.',
+      'Optional 1-click Sample Data Demo alongside completely clean-slate (₹0) private user workspaces and 3 light/dark themes.',
     ],
     metrics: [
       { label: 'Hash Iterations', value: '600k PBKDF2' },
-      { label: 'Architecture', value: 'Dual-Repo Sync' },
+      { label: 'Storage', value: 'Encrypted Blob' },
       { label: 'Test Suite', value: 'Pytest Verified' },
     ],
     techStack: ['Python', 'Flask', 'PBKDF2-SHA256', 'HMAC Telemetry', 'Vercel Blob', 'Pytest'],
+  },
+  {
+    id: 'monthly-advisor-admin',
+    title: 'Monthly Advisor Admin',
+    subtitle: 'Private Multi-Admin Telemetry & Analytics Backend',
+    category: 'Cyber Security & Crypto',
+    secondaryCategory: 'AI & Full-Stack',
+    timeframe: 'Dec 2026',
+    role: 'System Architect & Backend Developer',
+    summary:
+      'Isolated private backend management sub-app built in a separate repository and deployed independently on Vercel to monitor signed-in user savings, AI health, and app feedback.',
+    problem:
+      'User telemetry, savings analytics, and multi-admin governance must stay strictly isolated from the public-facing finance app with zero public signup or cross-exposure.',
+    architecture:
+      'Built an independent Flask control plane receiving real-time HMAC-signed telemetry (POST /api/ingest), on-demand internal pulls, and shared encrypted Vercel Blob persistence.',
+    highlights: [
+      'Strict Logged-In Users Only visibility: filters out demo visitors and signed-out sessions while tracking savings rate, AI recommended caps, and 1–5 star feedback.',
+      'Role-based multi-admin provisioning where only the primary Main Admin can add, toggle, or remove Co-Admins (HTTP 403 enforced against Co-Admin privilege escalation).',
+      'Zero public links or demo bypasses; private deployment isolated from the main user-facing application.',
+    ],
+    metrics: [
+      { label: 'Auth Boundary', value: 'HMAC + RBAC 403' },
+      { label: 'Deployment', value: 'Isolated Vercel' },
+      { label: 'Visibility', value: 'Private Backend' },
+    ],
+    techStack: ['Python', 'Flask', 'HMAC-SHA256', 'RBAC', 'Vercel Blob', 'Pytest'],
   },
   {
     id: 'citizen-connect',
@@ -165,6 +192,7 @@ export const PROJECTS: ProjectItem[] = [
     role: '24-Hour Hackathon MVP Builder',
     featured: true,
     liveUrl: 'https://citizen-grievance-tracker-new-rep.vercel.app/',
+    alternateLiveUrl: 'https://citizen-grievance-tracker-8qnh.vercel.app/',
     repoUrl: 'https://github.com/Harshsharma-ui/Citizen-Grievance-Tracker-new-rep',
     summary:
       'Mobile-first municipal issue reporting portal with strict Citizen, Officer, and Admin RBAC, live Leaflet density heatmaps, and automated grievance lifecycle tracking.',
@@ -174,11 +202,11 @@ export const PROJECTS: ProjectItem[] = [
       'Implemented a Supabase PostgreSQL schema with Row-Level Security (RLS) and realtime updates, coupled with Leaflet.heat density overlays and client-side Canvas media encoding.',
     highlights: [
       'Weighted real-time Leaflet.heat municipal density map highlighting civic issue severity and location clusters.',
-      'Automated state-machine lifecycle (DRAFT -> SUBMITTED -> ASSIGNED -> IN_PROGRESS -> RESOLVED / REJECTED).',
+      'Automated state-machine lifecycle (DRAFT → SUBMITTED → ASSIGNED → IN_PROGRESS → RESOLVED / REJECTED).',
       'Mobile-first responsive UX with 44px touch targets, dark mode, and cross-platform Windows/Vercel build optimizations.',
     ],
     metrics: [
-      { label: 'RBAC Roles', value: '3 Portals' },
+      { label: 'RBAC Portals', value: '3 Roles' },
       { label: 'Backend', value: 'Supabase RLS' },
       { label: 'Build', value: '24h Hackathon' },
     ],
@@ -192,9 +220,9 @@ export const PROJECTS: ProjectItem[] = [
     timeframe: '2026',
     role: 'Hack-A-Sprint Developer',
     featured: true,
-    liveUrl: 'https://campusconnect-final.vercel.app/',
-    alternateLiveUrl: 'https://campconnect-smoky.vercel.app/',
-    repoUrl: 'https://github.com/Harshsharma-ui/campusconnect_final',
+    liveUrl: 'https://campconnect-smoky.vercel.app/',
+    alternateLiveUrl: 'https://campconnectexp.vercel.app/',
+    repoUrl: 'https://github.com/Harshsharma-ui/campconnect',
     summary:
       'Real-time institutional notice board built for colleges, featuring Firestore live listeners, Firebase Auth admin controls, pinned alerts, and category-based filtering.',
     problem:
@@ -221,16 +249,17 @@ export const PROJECTS: ProjectItem[] = [
     timeframe: '2026',
     role: 'Full-Stack Developer',
     featured: true,
-    liveUrl: 'https://attendease-mu.vercel.app/',
+    liveUrl: 'https://attendense.vercel.app/',
+    alternateLiveUrl: 'https://easeattend.vercel.app/',
     repoUrl: 'https://github.com/Harshsharma-ui/studio',
     summary:
-      'Next.js event check-in platform supporting up to 5,000 single-use lifetime QR passes and personalized AI event discovery powered by Google Genkit.',
+      'Next.js event check-in platform supporting up to 5,000 single-use lifetime QR passes and personalized AI event discovery powered by Google Genkit without storing attendee PII.',
     problem:
       'Event entry workflows frequently store unnecessary attendee PII or struggle to prevent QR pass reuse across multi-session campus events.',
     architecture:
       'Built Next.js App Router workflows combining jsQR camera scanning, bulk QR generation with JSZip export, one-time token invalidation, and Genkit AI recommendation flows.',
     highlights: [
-      'Supports batch pre-generation and ZIP export of up to 5,000 lifetime single-use QR codes.',
+      'Supports batch pre-generation and ZIP export of up to 5,000 lifetime single-use QR codes with manual Member ID fallback.',
       'Privacy-focused check-in validation invalidates scanned passes immediately to prevent duplicate entry without persisting sensitive PII.',
       'Integrated Google Genkit AI flow for personalized event filtering and Radix UI accessible components.',
     ],
@@ -315,27 +344,75 @@ export const PROJECTS: ProjectItem[] = [
     techStack: ['JavaScript', 'CryptoJS', 'SHA-256', 'FileReader API', 'HTML5 / CSS3'],
   },
   {
-    id: 'dsa-and-cpp-labs',
-    title: 'Visual Array Simulator & EOI C++ Lab Suite',
-    subtitle: 'Data Structures Visualizer + 50-Program Automated Harness',
+    id: 'array-simulator',
+    title: 'Visual Array Operations Simulator',
+    subtitle: 'IDE-Themed Data Structures & Memory Visualizer',
     category: 'Systems & Labs',
-    timeframe: 'Oct – Nov 2026',
-    role: 'Developer & Automation Author',
+    timeframe: 'Oct 2026',
+    role: 'Developer · Data Structures Lab',
     summary:
-      'VS Code-themed interactive Array Operations Simulator paired with a Python + Playwright automation pipeline that compiles and captures 50 C++ lab programs.',
+      'VS Code dark-IDE themed single-page interactive Data Structures simulator visualizing Insertion, Deletion, Replacement, Linear Search, and Binary Search with memory address tracing.',
     problem:
-      'Data structure beginners struggle to visualize contiguous memory address math, while printing 50 individual lab outputs wastes paper and manual effort.',
+      'Data structure learners struggle to visualize contiguous memory shifts and index-to-address math during search and mutation steps.',
     architecture:
-      'Combined step-by-step CSS transition tracing (800ms intervals) and mobile-safe horizontal layouts with a Playwright browser-rendering script generating 4-per-page A4 print sheets.',
+      'Implemented step-by-step CSS transition tracing (800ms intervals), customizable base memory addresses, real-time console logging, and mobile-safe horizontal tray scrolling.',
     highlights: [
-      'Array Simulator visualizes Insertion, Deletion, Replacement, Linear Search, and auto-sorted Binary Search with Base + Index × 4 hover tooltips.',
-      'EOI Practical System compiles 50 C++ programs, captures terminal screenshots, builds an HTML viewer, and generates ink-saver A4 print PDFs.',
+      'Simulates Insertion, Deletion, Index Replacement, Linear Search, and auto-sorted Binary Search in a 10-slot array.',
+      'Displays live Base + (Index × 4) memory address tooltips on hover with configurable base addresses.',
+      'Engineered to avoid browser infinite-loop timeouts and preserve responsive rendering on mobile WebViews.',
+    ],
+    metrics: [
+      { label: 'Operations', value: '5 DSA Flows' },
+      { label: 'Step Delay', value: '800ms Trace' },
+    ],
+    techStack: ['HTML5', 'CSS3', 'Vanilla JavaScript', 'Data Structures'],
+  },
+  {
+    id: 'eoi-cpp-suite',
+    title: 'EOI 50 C++ Practical Lab & Print Suite',
+    subtitle: 'Automated Compilation, Terminal Capture & Print Pipeline',
+    category: 'Systems & Labs',
+    timeframe: 'Nov 2026',
+    role: 'Automation Author',
+    summary:
+      'Python + Playwright automation harness compiling and executing 50 C++ lab programs, rendering dark/light terminal captures, an interactive web gallery, and 4-per-page ink-saver print PDFs.',
+    problem:
+      'Preparing 50 verified C++ practical outputs for college lab files manually wastes hours and creates bloated printouts.',
+    architecture:
+      'Built an automated Python + Playwright browser pipeline generating individual output PNGs, a browsable HTML index, and paginated A4 print sheets.',
+    highlights: [
+      'Automated I/O verification and high-resolution terminal capture across all 50 C++ practical programs.',
+      'Generates both dark-console and ink-saver light 4-per-page A4 PDF sheets with cut guides plus an interactive HTML gallery.',
     ],
     metrics: [
       { label: 'C++ Programs', value: '50 Automated' },
-      { label: 'Operations', value: '5 DSA Flows' },
+      { label: 'Print Layout', value: '4-Up A4 PDF' },
     ],
-    techStack: ['C++', 'Python', 'Playwright', 'HTML5', 'CSS3', 'Vanilla JavaScript'],
+    techStack: ['Python', 'C++', 'Playwright', 'HTML5', 'CSS3'],
+  },
+  {
+    id: 'iot-auth-prototypes',
+    title: 'Arduino Ultrasonic Door & Auth Prototypes',
+    subtitle: 'Embedded IoT Automation + C++/Flask Security Validators',
+    category: 'Systems & Labs',
+    secondaryCategory: 'Cyber Security & Crypto',
+    timeframe: '2024 – 2026',
+    role: 'Hardware & Systems Builder',
+    summary:
+      'Hardware-software prototype suite pairing an Arduino ultrasonic proximity door servo controller with standalone C++ and Python/Werkzeug credential validation experiments.',
+    problem:
+      'Hands-on systems engineering spans physical sensor actuation as well as strict input validation and password hashing at the application boundary.',
+    architecture:
+      'Interfaced HC-SR04 ultrasonic ranging with smooth interpolated servo actuation in Arduino C++, alongside regex/entropy password validators in C++ and Flask.',
+    highlights: [
+      'Arduino sketch reads HC-SR04 echo timing (0.034 cm/µs conversion) and smoothly actuates a servo door to 90° when proximity <= 30 cm.',
+      'Built standalone C++ (`ConsoleApplication1`) and Python/Flask (`PythonApplication1`) login validators enforcing uppercase, lowercase, digit, special-character, and regex rules.',
+    ],
+    metrics: [
+      { label: 'Trigger Range', value: '≤ 30 cm' },
+      { label: 'Domains', value: 'IoT + AppSec' },
+    ],
+    techStack: ['Arduino C++', 'Servo / HC-SR04', 'C++ Regex', 'Python', 'Flask', 'Werkzeug'],
   },
 ];
 
@@ -350,7 +427,7 @@ export const EDUCATION: EducationItem[] = [
     highlights: [
       'Admitted via Polytechnic Lateral Entry directly into Second Year CSE (Cyber Security, Section CY-3).',
       'Applying classroom theory directly into security-focused Python/TypeScript web platforms and cryptography labs.',
-      'Published internal academic research paper on digital forensics technical reporting and ISO/IEC 27037 admissibility.',
+      'Authored academic research paper on digital forensics technical reporting and ISO/IEC 27037 admissibility.',
     ],
     coursework: [
       'Object-Oriented Programming & Methodology (C++)',
@@ -445,11 +522,11 @@ export const ACHIEVEMENTS: AchievementItem[] = [
   },
   {
     id: 'production-ship-record',
-    title: '6+ Live Vercel Production Deployments',
+    title: 'Full-Stack Production Deployments on Vercel',
     context: 'GitHub (@Harshsharma-ui) & Vercel Cloud',
     year: '2026',
     description:
-      'Shipped full-stack React, Next.js, and Python/Flask applications across healthcare AI, civic-tech, personal finance, event QR security, and campus infrastructure.',
+      'Shipped live React, Next.js, and Python/Flask applications across healthcare AI, civic-tech, personal finance, event QR check-in, and campus infrastructure.',
     tag: 'Shipping',
   },
 ];
@@ -506,17 +583,17 @@ export const SKILL_GROUPS: SkillGroup[] = [
     ],
   },
   {
-    title: 'Cloud, Databases & AI',
-    subtitle: 'Deployment pipelines and vision/LLM integration',
+    title: 'Cloud, Databases, AI & IoT',
+    subtitle: 'Deployment pipelines, vision/LLM tools, and hardware',
     items: [
       'Vercel Serverless & Blob',
       'Git & GitHub',
       'Supabase (PostgreSQL)',
       'Firebase (Firestore/Auth)',
       'SQLite & SQLAlchemy',
-      'Google Gemini Vision',
-      'Google Genkit',
+      'Google Gemini & Genkit',
       'Leaflet.js & Playwright',
+      'Arduino & Servo IoT',
     ],
   },
 ];

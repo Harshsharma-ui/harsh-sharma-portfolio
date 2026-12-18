@@ -45,7 +45,7 @@ export const Hero: React.FC = () => {
                 href="#projects"
                 className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-emerald-600/20 transition-all hover:bg-emerald-500"
               >
-                <span>Explore 9 Projects</span>
+                <span>Explore {PROJECTS.length} Projects</span>
                 <ArrowRight className="h-4 w-4" />
               </a>
               <a
