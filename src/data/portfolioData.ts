@@ -9,6 +9,7 @@ export interface ProjectItem {
   id: string;
   title: string;
   subtitle: string;
+  image: string;
   category: Exclude<ProjectCategory, 'All'>;
   secondaryCategory?: Exclude<ProjectCategory, 'All'>;
   timeframe: string;
@@ -53,6 +54,7 @@ export interface AchievementItem {
   year: string;
   description: string;
   tag: string;
+  metricBadge: string;
 }
 
 export interface CodingProfile {
@@ -78,8 +80,10 @@ export const PROFILE = {
   tagline:
     'Building security-conscious web platforms, AI-assisted clinical and financial tools, and hands-on cryptographic labs.',
   bio:
-    'Diploma graduate in Computer Science & Engineering now pursuing a Lateral Entry B.Tech in CSE (Cyber Security) at Acropolis Institute of Technology & Research, Indore. Across academic capstones, 24-hour hackathons, and independent builds, I ship end-to-end TypeScript, React, Next.js, Python/Flask, and C++/IoT applications backed by practical security engineering.',
+    'Diploma graduate in CSE now pursuing a Lateral Entry B.Tech in CSE (Cyber Security) at AITR, Indore. I build end-to-end TypeScript, React, Next.js, Python/Flask, and C++/IoT applications focused on clean architecture and practical security.',
   location: 'Indore, Madhya Pradesh, India',
+  phone: '9340905977',
+  phoneIntl: '+91 9340905977',
   email: 'harshsharma81857@gmail.com',
   githubUrl: 'https://github.com/Harshsharma-ui',
   hackerrankUrl: 'https://www.hackerrank.com/profile/weilhaters',
@@ -102,7 +106,8 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: 'ddi-cds',
     title: 'DDI-CDS',
-    subtitle: 'AI-Powered Clinical Decision Support System',
+    subtitle: 'AI Clinical Decision Support',
+    image: '/previews/ddi-cds.jpg',
     category: 'AI & Full-Stack',
     timeframe: '2025 – 2026',
     role: 'Diploma Major Project · Team Contributor',
@@ -110,27 +115,28 @@ export const PROJECTS: ProjectItem[] = [
     liveUrl: 'https://ddi-clinic-app.vercel.app/',
     repoUrl: 'https://github.com/Harshsharma-ui/ddi_clinic-app',
     summary:
-      'Clinical safety platform analyzing patient profiles, prescriptions, and medical histories in real time to flag severe drug-drug interactions, contraindications, and polypharmacy risk scores.',
+      'Flags drug-drug interactions, contraindications, and polypharmacy risk across 110 medications and 25 conditions with Gemini Vision OCR.',
     problem:
       'Polypharmacy and handwritten prescriptions frequently create overlooked drug-to-drug or drug-to-condition conflicts during clinical intake.',
     architecture:
-      'Built a deterministic bidirectional O(N²) interaction engine paired with Gemini Vision OCR, camera-fallback capture, and brand-to-generic resolution across a structured pharmacological dataset.',
+      'Built a deterministic bidirectional O(N²) interaction engine paired with Gemini Vision OCR, camera-fallback capture, and brand-to-generic resolution.',
     highlights: [
       'Structured pharmacological knowledge base covering 110 medications and 25 medical conditions with safer alternative suggestions.',
       'Bidirectional pairwise interaction engine using alphabetical sorted hash keys in a Set to guarantee zero duplicate conflict alerts.',
-      'Smart Prescription OCR supporting both live device camera capture (with automatic laptop/mobile fallback) and image upload.',
+      'Smart Prescription OCR supporting live device camera capture (with automatic laptop/mobile fallback) and image upload.',
     ],
     metrics: [
-      { label: 'Medications Indexed', value: '110' },
-      { label: 'Medical Conditions', value: '25' },
-      { label: 'Deployment', value: 'Vercel Live' },
+      { label: 'Medications', value: '110' },
+      { label: 'Conditions', value: '25' },
+      { label: 'Status', value: 'Vercel Live' },
     ],
     techStack: ['React 19', 'TypeScript', 'Vite 6', 'Tailwind CSS v4', 'Motion', 'Gemini Vision API'],
   },
   {
     id: 'budget-advisor-suite',
-    title: 'Monthly Budget & Savings Advisor',
-    subtitle: 'Personal Finance & AI Spending Coach',
+    title: 'Budget & Savings Advisor',
+    subtitle: 'Personal Finance & AI Coach',
+    image: '/previews/budget-advisor.jpg',
     category: 'AI & Full-Stack',
     secondaryCategory: 'Cyber Security & Crypto',
     timeframe: 'Dec 2026',
@@ -140,45 +146,45 @@ export const PROJECTS: ProjectItem[] = [
     alternateLiveUrl: 'https://library-management-system-python-fc.vercel.app/',
     repoUrl: 'https://github.com/Harshsharma-ui/library-management-system-python',
     summary:
-      'Zero-bank-credential personal finance tracker and AI spending advisor written in Python/Flask with salted PBKDF2-SHA256 authentication, custom DataFrame analytics, and encrypted serverless sync.',
+      'Flask personal finance tracker & AI coach with 600k-iteration PBKDF2-SHA256 auth, custom DataFrame analytics, and encrypted Vercel Blob sync.',
     problem:
-      'Everyday users need practical expense coaching and budget alerts without handing over sensitive banking credentials or facing serverless state loss.',
+      'Everyday users need practical expense coaching and budget alerts without handing over banking credentials or facing serverless state loss.',
     architecture:
-      'Engineered a pure-Python FinanceDataFrame engine paired with encrypted Vercel Blob + HMAC-signed HTTP-only cookie persistence and signed telemetry push.',
+      'Engineered a pure-Python FinanceDataFrame engine paired with encrypted Vercel Blob + HMAC-signed HTTP-only cookie persistence.',
     highlights: [
-      'Hardened authentication using salted PBKDF2-SHA256 (600,000 iterations), 5-attempt brute-force lockout, CSRF protection, XSS sanitization, and Stay-Logged-In sessions.',
-      'Custom pure-Python FinanceDataFrame supporting .filter(), .where(), .groupby_sum(), 50/30/20 AI spending recommendations, and sanitized CSV exports.',
+      'Hardened authentication using salted PBKDF2-SHA256 (600,000 iterations), 5-attempt brute-force lockout, CSRF protection, and XSS sanitization.',
+      'Custom pure-Python FinanceDataFrame supporting .filter(), .where(), .groupby_sum(), 50/30/20 AI recommendations, and CSV exports.',
       'Optional 1-click Sample Data Demo alongside completely clean-slate (₹0) private user workspaces and 3 light/dark themes.',
     ],
     metrics: [
-      { label: 'Hash Iterations', value: '600k PBKDF2' },
-      { label: 'Storage', value: 'Encrypted Blob' },
-      { label: 'Test Suite', value: 'Pytest Verified' },
+      { label: 'Auth Hash', value: '600k PBKDF2' },
+      { label: 'Storage', value: 'Vercel Blob' },
+      { label: 'Tests', value: 'Pytest' },
     ],
     techStack: ['Python', 'Flask', 'PBKDF2-SHA256', 'HMAC Telemetry', 'Vercel Blob', 'Pytest'],
   },
   {
     id: 'monthly-advisor-admin',
     title: 'Monthly Advisor Admin',
-    subtitle: 'Private Multi-Admin Telemetry & Analytics Backend',
+    subtitle: 'Private Multi-Admin Telemetry Portal',
+    image: '/previews/monthly-advisor-admin.svg',
     category: 'Cyber Security & Crypto',
     secondaryCategory: 'AI & Full-Stack',
     timeframe: 'Dec 2026',
     role: 'System Architect & Backend Developer',
     summary:
-      'Isolated private backend management sub-app built in a separate repository and deployed independently on Vercel to monitor signed-in user savings, AI health, and app feedback.',
+      'Isolated private Flask management backend receiving HMAC-signed live telemetry with strict Main-Admin vs Co-Admin RBAC (403 checks).',
     problem:
-      'User telemetry, savings analytics, and multi-admin governance must stay strictly isolated from the public-facing finance app with zero public signup or cross-exposure.',
+      'User telemetry, savings analytics, and multi-admin governance must stay strictly isolated from the public-facing finance app.',
     architecture:
-      'Built an independent Flask control plane receiving real-time HMAC-signed telemetry (POST /api/ingest), on-demand internal pulls, and shared encrypted Vercel Blob persistence.',
+      'Built an independent Flask control plane receiving real-time HMAC-signed telemetry (POST /api/ingest) and shared encrypted Vercel Blob persistence.',
     highlights: [
-      'Strict Logged-In Users Only visibility: filters out demo visitors and signed-out sessions while tracking savings rate, AI recommended caps, and 1–5 star feedback.',
-      'Role-based multi-admin provisioning where only the primary Main Admin can add, toggle, or remove Co-Admins (HTTP 403 enforced against Co-Admin privilege escalation).',
-      'Zero public links or demo bypasses; private deployment isolated from the main user-facing application.',
+      'Strict Logged-In Users Only visibility tracking savings rate, AI recommended caps, and 1–5 star app ratings.',
+      'Role-based multi-admin provisioning enforcing HTTP 403 against Co-Admin privilege escalation.',
+      'Zero public links or demo bypasses; isolated deployment separate from the user-facing app.',
     ],
     metrics: [
-      { label: 'Auth Boundary', value: 'HMAC + RBAC 403' },
-      { label: 'Deployment', value: 'Isolated Vercel' },
+      { label: 'Security', value: 'HMAC + RBAC' },
       { label: 'Visibility', value: 'Private Backend' },
     ],
     techStack: ['Python', 'Flask', 'HMAC-SHA256', 'RBAC', 'Vercel Blob', 'Pytest'],
@@ -186,7 +192,8 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: 'citizen-connect',
     title: 'CitizenConnect (WD-02)',
-    subtitle: 'Municipal Grievance Tracker & Geospatial Heatmap',
+    subtitle: 'Municipal Grievance & Heatmap',
+    image: '/previews/citizen-connect.jpg',
     category: 'Civic & Campus',
     timeframe: '2026',
     role: '24-Hour Hackathon MVP Builder',
@@ -195,27 +202,27 @@ export const PROJECTS: ProjectItem[] = [
     alternateLiveUrl: 'https://citizen-grievance-tracker-8qnh.vercel.app/',
     repoUrl: 'https://github.com/Harshsharma-ui/Citizen-Grievance-Tracker-new-rep',
     summary:
-      'Mobile-first municipal issue reporting portal with strict Citizen, Officer, and Admin RBAC, live Leaflet density heatmaps, and automated grievance lifecycle tracking.',
+      'Civic issue reporting portal with Citizen, Officer & Admin RBAC, live Leaflet.heat density maps, and Supabase Row-Level Security.',
     problem:
-      'Civic reporting systems often lack visual hotspot prioritization and role-isolated workflows between citizens submitting evidence and officers resolving tickets.',
+      'Civic reporting systems often lack visual hotspot prioritization and role-isolated workflows between citizens and municipal officers.',
     architecture:
-      'Implemented a Supabase PostgreSQL schema with Row-Level Security (RLS) and realtime updates, coupled with Leaflet.heat density overlays and client-side Canvas media encoding.',
+      'Implemented Supabase PostgreSQL Row-Level Security (RLS) and realtime updates, coupled with Leaflet.heat density overlays.',
     highlights: [
       'Weighted real-time Leaflet.heat municipal density map highlighting civic issue severity and location clusters.',
-      'Automated state-machine lifecycle (DRAFT → SUBMITTED → ASSIGNED → IN_PROGRESS → RESOLVED / REJECTED).',
-      'Mobile-first responsive UX with 44px touch targets, dark mode, and cross-platform Windows/Vercel build optimizations.',
+      'Automated state-machine lifecycle (DRAFT → SUBMITTED → ASSIGNED → IN_PROGRESS → RESOLVED).',
+      'Mobile-first responsive UX with 44px touch targets, dark mode, and Canvas image compression.',
     ],
     metrics: [
-      { label: 'RBAC Portals', value: '3 Roles' },
+      { label: 'Portals', value: '3 RBAC Roles' },
       { label: 'Backend', value: 'Supabase RLS' },
-      { label: 'Build', value: '24h Hackathon' },
     ],
     techStack: ['React 19', 'TypeScript', 'Supabase', 'Leaflet.js', 'Tailwind CSS 4', 'Framer Motion'],
   },
   {
     id: 'campus-connect',
     title: 'CampusConnect',
-    subtitle: 'Real-Time Smart College Notice Board (WD-E01)',
+    subtitle: 'Smart College Notice Board',
+    image: '/previews/campus-connect.jpg',
     category: 'Civic & Campus',
     timeframe: '2026',
     role: 'Hack-A-Sprint Developer',
@@ -224,19 +231,18 @@ export const PROJECTS: ProjectItem[] = [
     alternateLiveUrl: 'https://campconnectexp.vercel.app/',
     repoUrl: 'https://github.com/Harshsharma-ui/campconnect',
     summary:
-      'Real-time institutional notice board built for colleges, featuring Firestore live listeners, Firebase Auth admin controls, pinned alerts, and category-based filtering.',
+      'Real-time college notice board powered by Firebase Firestore live listeners, Firebase Auth admin controls, pinned alerts, and category filters.',
     problem:
-      'Important academic, exam, and placement announcements get buried across fragmented chat groups without urgency tagging or searchable archives.',
+      'Academic, exam, and placement announcements get buried across fragmented chat groups without urgency tagging or archives.',
     architecture:
-      'Connected React 19 UI portals with Firebase Firestore onSnapshot listeners for instant sync, Firebase Auth for admin publishing, and scheduled notice expiration.',
+      'Connected React 19 UI portals with Firebase Firestore onSnapshot listeners and Firebase Auth for protected admin publishing.',
     highlights: [
-      'Real-time Firestore onSnapshot synchronization pushes new or pinned notices to connected clients without page reloads.',
+      'Real-time Firestore onSnapshot synchronization pushes new or pinned notices without page reloads.',
       'Multi-category filtering across Academic, Placement, Events, Scholarships, Sports, Hostel, and General tags.',
-      'React Portal modal rendering, dark/light theme toggle, and browser alert notifications for urgent campus updates.',
+      'React Portal modal layering, dark/light theme support, and browser alert notifications.',
     ],
     metrics: [
-      { label: 'Sync Latency', value: 'Real-Time' },
-      { label: 'Deployments', value: '2 Live Builds' },
+      { label: 'Sync', value: 'Real-Time' },
       { label: 'Track', value: 'WD-E01' },
     ],
     techStack: ['React 19', 'TypeScript', 'Firebase Firestore', 'Firebase Auth', 'Tailwind CSS', 'Motion'],
@@ -244,7 +250,8 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: 'attendease',
     title: 'AttendEase',
-    subtitle: 'Privacy-First QR Check-In & AI Event Suggester',
+    subtitle: 'QR Check-In & AI Discovery',
+    image: '/previews/attendease.jpg',
     category: 'AI & Full-Stack',
     timeframe: '2026',
     role: 'Full-Stack Developer',
@@ -253,45 +260,44 @@ export const PROJECTS: ProjectItem[] = [
     alternateLiveUrl: 'https://easeattend.vercel.app/',
     repoUrl: 'https://github.com/Harshsharma-ui/studio',
     summary:
-      'Next.js event check-in platform supporting up to 5,000 single-use lifetime QR passes and personalized AI event discovery powered by Google Genkit without storing attendee PII.',
+      'Privacy-first Next.js check-in app supporting 5,000 single-use lifetime QR passes with jsQR scanning and Google Genkit event suggestions.',
     problem:
-      'Event entry workflows frequently store unnecessary attendee PII or struggle to prevent QR pass reuse across multi-session campus events.',
+      'Event entry systems frequently retain unnecessary attendee PII or struggle to prevent QR pass reuse.',
     architecture:
-      'Built Next.js App Router workflows combining jsQR camera scanning, bulk QR generation with JSZip export, one-time token invalidation, and Genkit AI recommendation flows.',
+      'Built Next.js App Router workflows combining jsQR scanning, bulk JSZip QR export, one-time invalidation, and Genkit AI flows.',
     highlights: [
-      'Supports batch pre-generation and ZIP export of up to 5,000 lifetime single-use QR codes with manual Member ID fallback.',
-      'Privacy-focused check-in validation invalidates scanned passes immediately to prevent duplicate entry without persisting sensitive PII.',
-      'Integrated Google Genkit AI flow for personalized event filtering and Radix UI accessible components.',
+      'Batch pre-generation and ZIP export of up to 5,000 lifetime single-use QR codes with manual Member ID fallback.',
+      'One-time check-in invalidates scanned passes immediately without persisting sensitive attendee PII.',
+      'Integrated Google Genkit AI flow for personalized event filtering and Radix UI components.',
     ],
     metrics: [
-      { label: 'QR Batch Limit', value: '5,000 Codes' },
-      { label: 'AI Engine', value: 'Google Genkit' },
-      { label: 'Framework', value: 'Next.js' },
+      { label: 'QR Limit', value: '5,000 Passes' },
+      { label: 'AI Engine', value: 'Genkit' },
     ],
     techStack: ['Next.js', 'TypeScript', 'Google Genkit', 'Radix UI', 'jsQR', 'JSZip'],
   },
   {
     id: 'granthify-securelib',
     title: 'Granthify (SecureLib)',
-    subtitle: 'Secure Library Management System',
+    subtitle: 'Secure Library Management',
+    image: '/previews/granthify.svg',
     category: 'Cyber Security & Crypto',
     timeframe: 'Nov – Dec 2026',
     role: 'Full-Stack & Security Architect',
     repoUrl: 'https://github.com/Harshsharma-ui/library-management-system-python',
     summary:
-      'Role-based library management platform built in Python/Flask with bcrypt hashing, QR member passes, multi-admin provisioning, and a 28-book interactive preview reader.',
+      'Python/Flask library platform featuring bcrypt hashing, multi-admin RBAC, QR member passes, and a 28-book Index & Chapter 1 sample reader.',
     problem:
-      'Academic library prototypes often overlook password hashing, SQL injection resistance, role isolation, and serverless WSGI sub-route preservation.',
+      'Academic library prototypes often overlook password hashing, role isolation, and serverless WSGI sub-route preservation.',
     architecture:
-      'Designed custom VercelPathFixer WSGI middleware for Flask serverless routing alongside bcrypt auth, SQLite/SQLAlchemy models, and a 3-theme responsive interface.',
+      'Designed custom VercelPathFixer WSGI middleware for Flask serverless routing alongside bcrypt auth and SQLite models.',
     highlights: [
       'Implemented bcrypt password hashing, Admin vs Student RBAC, activity logging, and late-return fine calculation.',
-      'Built a 28-book catalog featuring Index and Chapter 1 sample reading previews, command palette navigation, and QR passes.',
-      'Preserved full Git commit history (2ab8890–ad93cff) before evolving the repository for Group 3 evaluation.',
+      'Built a 28-book catalog featuring Index & Chapter 1 sample reading previews, command palette, and QR passes.',
+      'Preserved full Git commit history (2ab8890–ad93cff) before evolving the repo for Group 3 evaluation.',
     ],
     metrics: [
-      { label: 'Catalog Size', value: '28 Books' },
-      { label: 'Themes', value: '3 Modes' },
+      { label: 'Catalog', value: '28 Books' },
       { label: 'Security', value: 'bcrypt + RBAC' },
     ],
     techStack: ['Python', 'Flask', 'SQLite', 'bcrypt', 'WSGI Middleware', 'Bootstrap'],
@@ -299,22 +305,23 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: 'cryptovault',
     title: 'CryptoVault',
-    subtitle: '9-Algorithm Classical Cryptography Lab',
+    subtitle: '9-Algorithm Classical Cipher Lab',
+    image: '/previews/cryptovault.jpg',
     category: 'Cyber Security & Crypto',
     timeframe: '2026',
     role: 'Creator · Cyber Security Coursework',
     summary:
-      'Interactive single-file cryptography laboratory implementing nine classical substitution, transposition, and matrix ciphers in a clean browser workspace.',
+      'Interactive single-file browser cryptography lab implementing Caesar, Playfair, Vigenère, Vernam, Rail Fence, Hill, Atbash, and Block ciphers.',
     problem:
-      'Understanding classical cryptanalysis requires testing how different cipher families transform identical plaintexts under varying keys.',
+      'Learning classical cryptanalysis requires comparing how different cipher families transform identical plaintexts.',
     architecture:
-      'Engineered zero-dependency client-side cipher implementations packaged as a self-contained HTML5 laboratory.',
+      'Engineered nine zero-dependency client-side cipher implementations inside a self-contained HTML5 laboratory.',
     highlights: [
       'Implements Caesar, Monoalphabetic, Playfair, Vigenère, Vernam, Rail Fence, Hill Cipher, Block Cipher, and Atbash.',
-      'Provides interactive plaintext input, cipher selection, and immediate encryption/decryption output.',
+      'Provides interactive plaintext input, cipher selection, and instant encryption/decryption output.',
     ],
     metrics: [
-      { label: 'Ciphers Built', value: '9 Algorithms' },
+      { label: 'Algorithms', value: '9 Ciphers' },
       { label: 'Runtime', value: 'Zero-Backend' },
     ],
     techStack: ['HTML5', 'CSS3', 'Vanilla JavaScript', 'Classical Cryptography'],
@@ -322,95 +329,99 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: 'encryption-forger',
     title: 'The Encryption Forger',
-    subtitle: 'Symmetric Cryptography Workbench (AES · DES · RC4)',
+    subtitle: 'Symmetric Cipher Workbench',
+    image: '/previews/encryption-forger.jpg',
     category: 'Cyber Security & Crypto',
     timeframe: 'Oct 2026',
     role: 'Creator · Cryptography Assignment',
     summary:
-      'Client-side symmetric cipher studio encrypting and decrypting both raw text and binary files using AES, DES, and RC4 with SHA-256 key hardening.',
+      'Client-side symmetric cipher tool for raw text and binary files using AES, DES, and RC4 with SHA-256 key hardening.',
     problem:
-      'Standard block ciphers fail or truncate keys inconsistently when users provide variable-length passphrases or upload non-ASCII files.',
+      'Block ciphers fail or truncate keys inconsistently when users provide variable-length passphrases or non-ASCII files.',
     architecture:
-      'Routes every user secret key through SHA-256 normalization (256-bit fixed digest) and reads uploaded files as Base64 Data URLs for lossless binary Uint8Array export.',
+      'Normalizes secret keys via SHA-256 (256-bit digest) and processes files as Base64 Data URLs for lossless binary Uint8Array export.',
     highlights: [
       'SHA-256 passphrase normalization prevents short-key or block-size exceptions across AES, DES, and RC4.',
-      'Supports both text payloads and lossless binary file encryption/decryption (.txt, .csv, and arbitrary files) via FileReader API.',
-      'Handles invalid-key and corrupted-ciphertext negative test cases cleanly without leaking partial output.',
+      'Supports text payloads and lossless binary file encryption/decryption (.txt, .csv, and arbitrary files).',
+      'Handles wrong-key and corrupted-ciphertext negative test cases cleanly without partial leakage.',
     ],
     metrics: [
       { label: 'Ciphers', value: 'AES · DES · RC4' },
-      { label: 'Key Derivation', value: 'SHA-256' },
+      { label: 'Key Hash', value: 'SHA-256' },
     ],
     techStack: ['JavaScript', 'CryptoJS', 'SHA-256', 'FileReader API', 'HTML5 / CSS3'],
   },
   {
     id: 'array-simulator',
-    title: 'Visual Array Operations Simulator',
-    subtitle: 'IDE-Themed Data Structures & Memory Visualizer',
+    title: 'Array Operations Simulator',
+    subtitle: 'VS Code IDE DSA Visualizer',
+    image: '/previews/array-simulator.jpg',
     category: 'Systems & Labs',
     timeframe: 'Oct 2026',
     role: 'Developer · Data Structures Lab',
     summary:
-      'VS Code dark-IDE themed single-page interactive Data Structures simulator visualizing Insertion, Deletion, Replacement, Linear Search, and Binary Search with memory address tracing.',
+      'Dark-IDE Data Structures visualizer animating Insertion, Deletion, Replacement, Linear Search, and Binary Search with memory tooltips.',
     problem:
       'Data structure learners struggle to visualize contiguous memory shifts and index-to-address math during search and mutation steps.',
     architecture:
-      'Implemented step-by-step CSS transition tracing (800ms intervals), customizable base memory addresses, real-time console logging, and mobile-safe horizontal tray scrolling.',
+      'Implemented step-by-step CSS transition tracing (800ms intervals), customizable base memory addresses, and real-time console logs.',
     highlights: [
       'Simulates Insertion, Deletion, Index Replacement, Linear Search, and auto-sorted Binary Search in a 10-slot array.',
       'Displays live Base + (Index × 4) memory address tooltips on hover with configurable base addresses.',
-      'Engineered to avoid browser infinite-loop timeouts and preserve responsive rendering on mobile WebViews.',
+      'Engineered to prevent loop timeouts and keep horizontal tray scrolling responsive on mobile WebViews.',
     ],
     metrics: [
       { label: 'Operations', value: '5 DSA Flows' },
-      { label: 'Step Delay', value: '800ms Trace' },
+      { label: 'Trace', value: '800ms Step' },
     ],
     techStack: ['HTML5', 'CSS3', 'Vanilla JavaScript', 'Data Structures'],
   },
   {
     id: 'eoi-cpp-suite',
-    title: 'EOI 50 C++ Practical Lab & Print Suite',
-    subtitle: 'Automated Compilation, Terminal Capture & Print Pipeline',
+    title: 'EOI 50 C++ Lab Suite',
+    subtitle: 'Automated Build & Print Pipeline',
+    image: '/previews/eoi-cpp.jpg',
     category: 'Systems & Labs',
     timeframe: 'Nov 2026',
     role: 'Automation Author',
     summary:
-      'Python + Playwright automation harness compiling and executing 50 C++ lab programs, rendering dark/light terminal captures, an interactive web gallery, and 4-per-page ink-saver print PDFs.',
+      'Python + Playwright automation compiling 50 C++ lab programs into terminal captures, an interactive web gallery, and 4-up A4 print PDFs.',
     problem:
       'Preparing 50 verified C++ practical outputs for college lab files manually wastes hours and creates bloated printouts.',
     architecture:
-      'Built an automated Python + Playwright browser pipeline generating individual output PNGs, a browsable HTML index, and paginated A4 print sheets.',
+      'Built a Python + Playwright browser pipeline generating individual output PNGs, a web gallery, and paginated A4 print sheets.',
     highlights: [
       'Automated I/O verification and high-resolution terminal capture across all 50 C++ practical programs.',
-      'Generates both dark-console and ink-saver light 4-per-page A4 PDF sheets with cut guides plus an interactive HTML gallery.',
+      'Generates dark-console and ink-saver light 4-per-page A4 PDF sheets with cut guides plus an HTML viewer.',
     ],
     metrics: [
-      { label: 'C++ Programs', value: '50 Automated' },
-      { label: 'Print Layout', value: '4-Up A4 PDF' },
+      { label: 'Programs', value: '50 C++ Files' },
+      { label: 'Output', value: '4-Up A4 PDF' },
     ],
     techStack: ['Python', 'C++', 'Playwright', 'HTML5', 'CSS3'],
   },
   {
     id: 'iot-auth-prototypes',
-    title: 'Arduino Ultrasonic Door & Auth Prototypes',
-    subtitle: 'Embedded IoT Automation + C++/Flask Security Validators',
+    title: 'Arduino Door & Auth Labs',
+    subtitle: 'Embedded IoT & Auth Validators',
+    image: '/previews/iot-auth.svg',
     category: 'Systems & Labs',
     secondaryCategory: 'Cyber Security & Crypto',
     timeframe: '2024 – 2026',
     role: 'Hardware & Systems Builder',
     summary:
-      'Hardware-software prototype suite pairing an Arduino ultrasonic proximity door servo controller with standalone C++ and Python/Werkzeug credential validation experiments.',
+      'HC-SR04 ultrasonic + smooth Servo automatic door controller alongside standalone C++ and Flask/Werkzeug password validation labs.',
     problem:
-      'Hands-on systems engineering spans physical sensor actuation as well as strict input validation and password hashing at the application boundary.',
+      'Practical systems engineering spans physical sensor actuation as well as strict input validation and password hashing.',
     architecture:
-      'Interfaced HC-SR04 ultrasonic ranging with smooth interpolated servo actuation in Arduino C++, alongside regex/entropy password validators in C++ and Flask.',
+      'Interfaced HC-SR04 ultrasonic ranging with interpolated servo actuation in Arduino C++, alongside regex/entropy validators in C++ and Flask.',
     highlights: [
-      'Arduino sketch reads HC-SR04 echo timing (0.034 cm/µs conversion) and smoothly actuates a servo door to 90° when proximity <= 30 cm.',
-      'Built standalone C++ (`ConsoleApplication1`) and Python/Flask (`PythonApplication1`) login validators enforcing uppercase, lowercase, digit, special-character, and regex rules.',
+      'Arduino sketch reads HC-SR04 echo timing and smoothly actuates a servo door to 90° when proximity <= 30 cm.',
+      'Built standalone C++ and Python/Flask login validators enforcing complexity and regex rules.',
     ],
     metrics: [
-      { label: 'Trigger Range', value: '≤ 30 cm' },
-      { label: 'Domains', value: 'IoT + AppSec' },
+      { label: 'Range', value: '≤ 30 cm' },
+      { label: 'Scope', value: 'IoT + AppSec' },
     ],
     techStack: ['Arduino C++', 'Servo / HC-SR04', 'C++ Regex', 'Python', 'Flask', 'Werkzeug'],
   },
@@ -468,7 +479,7 @@ export const CERTIFICATIONS: CertificationItem[] = [
     date: '23 Nov 2026',
     credentialId: 'b060c92a-c325-48c7-b80b-86dc8d5184e2',
     details:
-      'Completed penetration-testing curriculum and final CTF capstone covering pre-engagement scoping, SQL injection, web directory exploitation, open Samba share analysis, and Wireshark packet forensics.',
+      'Penetration-testing curriculum and CTF capstone covering pre-engagement scoping, SQL injection, web directory exploitation, Samba shares, and Wireshark forensics.',
     tags: ['Penetration Testing', 'SQLi', 'Wireshark', 'CTF Capstone'],
   },
   {
@@ -478,16 +489,16 @@ export const CERTIFICATIONS: CertificationItem[] = [
     date: '15 Nov 2026',
     credentialId: 'afc3cdde-ffe1-4508-8a58-31f38070fe7e',
     details:
-      'Mastered core Python syntax, data structures, control flow, modular functions, and exception handling applied across Flask web backends and automation tooling.',
+      'Mastered core Python syntax, data structures, control flow, modular functions, and exception handling applied across Flask backends and automation.',
     tags: ['Python 3', 'Algorithms', 'Data Structures'],
   },
   {
     id: 'diploma-certs',
     title: 'Technical Foundations Suite',
-    issuer: 'Diploma Academic & Skill Certifications',
+    issuer: 'Diploma Academic Certifications',
     date: '2023 – 2026',
     details:
-      'Completed foundational coursework certifications in Java Programming, Python Programming, Web Designing, and 3D Animation during Diploma CSE.',
+      'Completed foundational coursework certifications in Java Programming, Python Programming, Web Designing, and 3D Animation.',
     tags: ['Java', 'Python', 'Web Design', '3D Animation'],
   },
 ];
@@ -496,11 +507,12 @@ export const ACHIEVEMENTS: AchievementItem[] = [
   {
     id: 'hack-a-sprint',
     title: 'Hack-A-Sprint 2026 Builder',
-    context: 'Cognoise × Opportunity Summit · Sri Aurobindo Group of Institutions, Indore',
+    context: 'Cognoise × Opportunity Summit · Sri Aurobindo Group, Indore',
     year: '2026',
     description:
-      'Built and deployed functional full-stack prototypes (CitizenConnect & CampusConnect) tailored for 24-hour hackathon judging rubrics.',
+      'Built and deployed full-stack prototypes (CitizenConnect & CampusConnect) tailored for 24-hour hackathon judging rubrics.',
     tag: 'Hackathon',
+    metricBadge: '24-Hour Build',
   },
   {
     id: 'cyber-forensics-paper',
@@ -508,26 +520,29 @@ export const ACHIEVEMENTS: AchievementItem[] = [
     context: 'AITR CSE (Cyber Security) · Academic Research',
     year: '2026',
     description:
-      'Authored "The Importance of Technical Reports in Cybercrime Investigation", analyzing ISO/IEC 27037 evidentiary integrity, volatile memory capture, and judicial translation of technical artifacts.',
+      'Authored "The Importance of Technical Reports in Cybercrime Investigation", analyzing ISO/IEC 27037 evidentiary integrity and volatile memory artifacts.',
     tag: 'Research',
+    metricBadge: 'ISO/IEC 27037',
   },
   {
     id: 'offensive-sec-decks',
-    title: 'Security Tooling Briefings: HIBP & Feroxbuster',
-    context: 'Cyber Security Technical Presentations (20 Slides)',
+    title: 'Security Briefings: HIBP & Feroxbuster',
+    context: 'Cyber Security Presentations (20 Slides)',
     year: 'Dec 2026',
     description:
-      'Created visual technical walkthrough decks covering Have I Been Pwned k-Anonymity breach architecture and Feroxbuster Rust-based recursive content discovery.',
-    tag: 'Security Briefing',
+      'Created visual technical walkthroughs on Have I Been Pwned k-Anonymity breach architecture and Feroxbuster recursive content discovery.',
+    tag: 'Security Deck',
+    metricBadge: '20 Slides',
   },
   {
     id: 'production-ship-record',
-    title: 'Full-Stack Production Deployments on Vercel',
+    title: 'Full-Stack Production Ship Record',
     context: 'GitHub (@Harshsharma-ui) & Vercel Cloud',
     year: '2026',
     description:
-      'Shipped live React, Next.js, and Python/Flask applications across healthcare AI, civic-tech, personal finance, event QR check-in, and campus infrastructure.',
-    tag: 'Shipping',
+      'Shipped live React, Next.js, and Python/Flask applications across healthcare AI, civic-tech, finance, QR check-in, and campus infrastructure.',
+    tag: 'Production',
+    metricBadge: '12 Apps & Labs',
   },
 ];
 
@@ -535,23 +550,23 @@ export const CODING_PROFILES: CodingProfile[] = [
   {
     platform: 'LeetCode',
     handle: 'Problem Solving Progress',
-    primaryStat: '20 Problems Solved',
-    breakdown: '5 Easy · 13 Medium · 2 Hard · 82.8% Acceptance',
-    focus: 'Dynamic Programming, Arrays, Backtracking, Binary Search, Tries, Sliding Window',
+    primaryStat: '20 Solved',
+    breakdown: '5 Easy · 13 Med · 2 Hard · 82.8% Acceptance',
+    focus: 'Dynamic Programming, Arrays, Backtracking, Binary Search, Tries',
   },
   {
     platform: 'CodeChef',
     handle: '@nifty_olive_01',
     url: 'https://www.codechef.com/users/nifty_olive_01',
-    primaryStat: '21 Problems Solved',
-    breakdown: 'Active on Practice C++ Track',
+    primaryStat: '21 Solved',
+    breakdown: 'Practice C++ Track',
     focus: 'C++ Algorithmic Problem Solving & Data Structures',
   },
   {
     platform: 'HackerRank',
     handle: '@weilhaters',
     url: 'https://www.hackerrank.com/profile/weilhaters',
-    primaryStat: 'C++ & Logic Track',
+    primaryStat: 'C++ Track',
     breakdown: 'Verified Profile · India',
     focus: 'C++ Foundations & Programming Challenges',
   },
@@ -566,7 +581,7 @@ export const SKILL_GROUPS: SkillGroup[] = [
   {
     title: 'Full-Stack Frameworks',
     subtitle: 'Modern interfaces and serverless APIs',
-    items: ['React 19', 'Next.js', 'Flask', 'Vite 6', 'Tailwind CSS v4', 'Framer Motion', 'Radix UI', 'Express.js'],
+    items: ['React 19', 'Next.js', 'Flask', 'Vite 6', 'Tailwind CSS v4', 'Motion', 'Radix UI', 'Express.js'],
   },
   {
     title: 'Security & Cryptography',

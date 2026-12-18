@@ -32,7 +32,7 @@ export const App: React.FC = () => {
     } else {
       root.classList.remove('dark');
       localStorage.setItem('portfolio_theme', 'light');
-      themeMeta?.setAttribute('content', '#f7f8fa');
+      themeMeta?.setAttribute('content', '#faf7f2');
     }
   }, [darkMode]);
 
@@ -60,7 +60,7 @@ export const App: React.FC = () => {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-[100dvh] bg-[#f7f8fa] text-slate-900 dark:bg-[#090b0f] dark:text-slate-100">
+      <div className="min-h-[100dvh] bg-[#faf7f2] text-[#2a1810] dark:bg-[#090b0f] dark:text-slate-100">
         <Navbar
           darkMode={darkMode}
           activeSection={activeSection}
